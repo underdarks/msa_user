@@ -1,0 +1,23 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: order-service-local  # Config Server에서 찾을 파일명 기준, Cloud 환경에서 service-id로 사용됨
+
+  profiles:
+    active: dev  # 파일명(myservice-dev.yml)의 프로파일 값
+
+  config:
+    import: optional:configserver:http://admin:1234@localhost:9000
+    # 형식 : optional:configserver:http://아이디:비밀번호@아이피:포트
+    # - optional: → Config Server 없어도 그냥 뜸 (개발 편의)
+    # - optional 빼면 → Config Server 없으면 앱 실행 자체 안 됨
+
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka  # Eureka Server 주소
+    register-with-eureka: true   # 이 서비스를 Eureka에 등록 여부
+    fetch-registry: true         # 다른 서비스 목록 가져오기
